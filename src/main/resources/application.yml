@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/recordwatch}
+    username: ${DATABASE_USER:recordwatch}
+    password: ${DATABASE_PASSWORD:recordwatch}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  task:
+    scheduling:
+      pool:
+        size: 3
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+recordwatch:
+  edgar:
+    user-agent: ${SEC_USER_AGENT:}
